@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--==================== UNICONS ====================-->
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+    
+    <!--==================== CSS ====================-->
+    <link rel="stylesheet" href="assets/css/styles.css">
+
+    <title>Project Details | Mini EV Prototype</title>
+    
+    <style>
+    /* FIX: Header Visibility & Page Spacing */
+    body {
+        /* Pushes content down so the fixed top header doesn't cover it */
+        margin: var(--header-height) 0 0 0;
+        transition: .3s; /* Smooth transition for theme change */
+    }
+
+    @media screen and (max-width: 767px) {
+        body {
+            /* On mobile, your header is at the bottom, so we swap the margin */
+            margin: 0 0 var(--header-height) 0;
+        }
+    }
+
+    /* Optimized Gallery Grid */
+    .project__gallery {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5rem;
+        margin-top: var(--mb-2);
+        align-items: center;
+    }
+
+    @media screen and (max-width: 768px) {
+        .project__gallery {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+    }
+
+    /* Video specific styles */
+    .gallery__video {
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        object-fit: cover;
+        border-radius: .5rem;
+        background-color: #000;
+        box-shadow: 0 4px 8px rgba(0,0,0,.1);
+    }
+
+    /* Image specific styles */
+    .gallery__img {
+        width: 100%;
+        border-radius: .5rem;
+        transition: .3s;
+        box-shadow: 0 4px 8px rgba(0,0,0,.1);
+    }
+
+    .gallery__img:hover {
+        transform: scale(1.02);
+    }
+
+    /* Certificate Section Styling */
+    .certificate__container {
+        background-color: var(--container-color);
+        padding: 1.5rem;
+        border-radius: 1rem;
+        text-align: center;
+        box-shadow: 0 2px 4px rgba(0,0,0,.1);
+        margin-top: var(--mb-3);
+    }
+
+    /* Back Button Spacing */
+    .back__btn-container {
+        display: flex;
+        justify-content: center;
+        margin-top: var(--mb-3);
+        padding-bottom: 4rem;
+    }
+</style>
+    <!-- INLINE THEME CHECK (Prevents white flash on dark mode) -->
+    <script>
+        const selectedTheme = localStorage.getItem('selected-theme')
+        if (selectedTheme === 'dark') {
+            document.documentElement.classList.add('dark-theme')
+            // Apply to body if it exists, otherwise wait for DOM
+            document.addEventListener('DOMContentLoaded', () => {
+                document.body.classList.add('dark-theme')
+            })
+        }
+    </script>
+</head>
+<body>
+    <!--==================== HEADER ====================-->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="nav__logo">JOJIN</a>
+
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list grid">
+                    <li class="nav__item">
+                        <a href="index.html#home" class="nav__link">
+                            <i class="uil uil-estate nav__icon"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="index.html#portfolio" class="nav__link active-link">
+                            <i class="uil uil-scenery nav__icon"></i> Portfolio
+                        </a>
+                    </li>
+                </ul>
+                <i class="uil uil-times nav__close" id="nav-close"></i>
+            </div>
+
+            <div class="nav__btns">
+                <i class="uil uil-moon change-theme" id="theme-button"></i>
+                <div class="nav__toggle" id="nav-toggle">
+                    <i class="uil uil-apps"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!--==================== MAIN ====================-->
+    <main class="main">
+        <section class="section">
+            <h2 class="section__title">Mini EV Prototype</h2>
+            <span class="section__subtitle">Award-winning Hardware Integration</span>
+
+            <div class="container grid">
+                <div class="about__data">
+                    <p class="about__description">
+                        This project is a functional Electric Vehicle prototype powered by <b>Arduino</b>. 
+                        It secured <b>2nd place</b> in the regional technical competition. The build 
+                        showcases advanced power management and chassis design.
+                    </p>
+                </div>
+<h3 class="portfolio__title">Build Gallery</h3>
+<div class="project__gallery grid">
+    <!-- Top Row: Photos -->
+    <div class="gallery__item">
+        <img src="assets/img/mini-ev.jpg" alt="EV Front" class="gallery__img">
+    </div>
+    <div class="gallery__item">
+        <img src="assets/img/mini-ev-2.jpg" alt="EV Testing" class="gallery__img">
+    </div>
+
+    <!-- Bottom Row: Videos -->
+    <div class="gallery__item">
+        <video class="gallery__video" controls muted playsinline>
+            <source src="assets/img/ev-demo-1.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    <div class="gallery__item">
+        <video class="gallery__video" controls muted playsinline>
+            <source src="assets/img/ev-demo-2.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+</div>
+                <div class="certificate__container">
+                    <h3 class="portfolio__title">Technical Excellence Award</h3>
+                    <p class="section__subtitle">2nd Prize Recognition</p>
+                    <img src="assets/img/ev-certificate.jpg" alt="Certificate" class="about__img">
+                </div>
+
+                <div class="back__btn-container">
+                    <a href="index.html#portfolio" class="button button--flex">
+                        <i class="uil uil-arrow-left button__icon"></i> Back to Portfolio
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+  <!--==================== FOOTER ====================-->
+    <footer class="footer">
+        <div class="footer__bg">
+            <div class="footer__container container grid">
+                <div>
+                    <h6 class="footer__title">JOJIN </h6>
+                    <span class="footer__subtitle">Developer</span>
+                </div>
+
+                <ul class="footer__links">
+                    
+                    <li>
+                        <a href="index.html#home" class="footer__link">Home</a>
+                    </li>
+                    <li>
+                        <a href="index.html#portfolio" class="footer__link">Portfolio</a>
+                    </li>
+                    <li>
+                        <a href="index.html#home" class="footer__link">Contact Me</a>
+                    </li>
+                        
+                
+                    
+                </ul>
+
+                <div class="footer__socials">
+                     <a href="https://github.com/Jojin2007-prime/" target="_blank" class="footer__social">
+                        <i class="uil uil-github-alt"></i>
+                    </a>
+                    <a href="https://www.instagram.com/xe_prime_/" target="_blank" class="footer__social">
+                        <i class="uil uil-instagram"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/jojin-k-jomon-025b87340/" target="_blank" class="footer__social">
+                        <i class="uil uil-linkedin-alt"></i>
+                    </a>
+                   
+                </div>
+            </div>
+
+            <p class="footer__copy">&#169;2026 Jojin Portfolio | All rights reserved</p>
+        </div>
+    </footer>
+
+    <!--==================== SCRIPTS ====================-->
+    <script src="assets/js/main.js"></script>
+    <script>
+        /* THEME TOGGLE REPAIR */
+        const themeButton = document.getElementById('theme-button')
+        const darkTheme = 'dark-theme'
+        const iconTheme = 'uil-sun'
+
+        // Check icon on load
+        if (localStorage.getItem('selected-icon') === 'uil-sun') {
+            themeButton.classList.add(iconTheme)
+        }
+
+        themeButton.addEventListener('click', () => {
+            document.body.classList.toggle(darkTheme)
+            themeButton.classList.toggle(iconTheme)
+            
+            // Save current state
+            localStorage.setItem('selected-theme', document.body.classList.contains(darkTheme) ? 'dark' : 'light')
+            localStorage.setItem('selected-icon', themeButton.classList.contains(iconTheme) ? 'uil-sun' : 'uil-moon')
+        })
+
+        /* MOBILE MENU TOGGLE REPAIR */
+        const navMenu = document.getElementById('nav-menu'),
+              navToggle = document.getElementById('nav-toggle'),
+              navClose = document.getElementById('nav-close')
+
+        if(navToggle){
+            navToggle.addEventListener('click', () =>{
+                navMenu.classList.add('show-menu')
+            })
+        }
+
+        if(navClose){
+            navClose.addEventListener('click', () =>{
+                navMenu.classList.remove('show-menu')
+            })
+        }
+    </script>
+</body>
+</html>
